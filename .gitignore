@@ -1,0 +1,14 @@
+# run outputs and test results
+output/
+tests/_*_out/
+tests/_*_run.txt
+*.blend1
+
+# local state
+gui_state.json
+_autorun_result.txt
+__pycache__/
+*.pyc
+
+# third-party remeshers: fetched by setup_vendor.py
+vendor/
