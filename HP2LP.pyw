@@ -44,23 +44,7 @@ def python_console_exe():
     return cand if os.path.basename(exe).lower() == "pythonw.exe" and os.path.exists(cand) else exe
 
 
-def detect_blender(current):
-    if current and os.path.isfile(current):
-        return current
-    pats = [r"C:\Program Files\Blender Foundation\*\blender.exe",
-            r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe",
-            r"?:\SteamLibrary\steamapps\common\Blender\blender.exe",
-            r"?:\Program Files\Blender Foundation\*\blender.exe"]
-    hits = [h for p in pats for h in glob.glob(p)]
-    return sorted(hits)[-1] if hits else current
-
-
-def detect_toolbag(current):
-    if current and os.path.isfile(current):
-        return current
-    hits = glob.glob(r"C:\Program Files\Marmoset\Toolbag *\toolbag.exe") + \
-        glob.glob(r"?:\Program Files\Marmoset\Toolbag *\toolbag.exe")
-    return sorted(hits)[-1] if hits else current
+from tool_paths import detect_blender, detect_toolbag, apply_local, save_local  # noqa: E402
 
 
 def asset_name(path):
@@ -126,7 +110,7 @@ class App(tk.Tk):
         self.title("HP2LP - Highpoly to Game-Ready Lowpoly")
         self.geometry("900x760")
         self.minsize(760, 620)
-        self.cfg = load_json(CONFIG, {})
+        self.cfg = apply_local(load_json(CONFIG, {}))
         self.state_ = load_json(STATE, {})
         self.proc = None
         self.q = queue.Queue()
@@ -321,8 +305,7 @@ class App(tk.Tk):
     def save_settings(self):
         self.cfg["blender_path"] = self.blender.get().replace("\\", "/")
         self.cfg["toolbag_path"] = self.toolbag.get().replace("\\", "/")
-        with open(CONFIG, "w", encoding="utf-8") as f:
-            json.dump(self.cfg, f, indent=2)
+        save_local(self.cfg["blender_path"], self.cfg["toolbag_path"])   # per-PC file, not in git
         self.check_tools(show=True)
 
     def check_tools(self, show):
@@ -353,7 +336,7 @@ class App(tk.Tk):
         if not maps:
             messagebox.showerror("HP2LP", "Select at least one bake map.")
             return
-        # tool paths must be in config.json for run.py
+        # tool paths are saved per PC in local_paths.json (read by run.py)
         if self.cfg.get("blender_path") != self.blender.get().replace("\\", "/") or \
                 self.cfg.get("toolbag_path") != self.toolbag.get().replace("\\", "/"):
             self.save_settings()

@@ -23,8 +23,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def load_config(path):
+    from tool_paths import apply_local
     with open(path) as f:
-        return json.load(f)
+        cfg = json.load(f)
+    cfg = apply_local(cfg)        # per-PC Blender/Toolbag paths (local_paths.json or auto-detect)
+    for k in ("blender_path", "toolbag_path"):
+        if not os.path.isfile(cfg.get(k, "")):
+            sys.exit(f"{k} not found ({cfg.get(k)!r}). Run 'python install.py' or set it in the app's Settings tab.")
+    return cfg
 
 
 def asset_name(path):

@@ -12,3 +12,6 @@ __pycache__/
 
 # third-party remeshers: fetched by setup_vendor.py
 vendor/
+
+# per-PC tool paths (written by install.py / the Settings tab)
+local_paths.json

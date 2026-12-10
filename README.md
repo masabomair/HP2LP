@@ -1,9 +1,17 @@
 # HP2LP — highpoly FBX → game-ready lowpoly + Toolbag bake
 
-## Setup (once, after cloning)
-- Windows, Python 3.11+, Blender 5.x, Marmoset Toolbag 5.
-- `python setup_vendor.py` - downloads the quad remeshers (QRemeshify, Instant Meshes) into `vendor/`.
-- Open the app, **Settings** tab: check the Blender and Toolbag paths, **Save**.
+## Setup on a new PC
+```powershell
+git clone https://github.com/masabomair/HP2LP
+cd HP2LP
+python install.py
+```
+Needs Windows, Python 3.11+ (python.org, with tkinter), Blender 4.2+ and Marmoset Toolbag 5.
+`install.py` downloads the quad remeshers, finds Blender and Toolbag (saved in `local_paths.json`)
+and creates the Desktop shortcut.
+
+More docs: `CLAUDE.md` (for Claude Code), `docs/ARCHITECTURE.md`, `docs/TROUBLESHOOTING.md`,
+production rules in `docs/rules/`.
 
 ## The app
 Double-click **HP2LP.pyw** (or the *HP2LP* desktop shortcut).
